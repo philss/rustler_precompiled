@@ -622,7 +622,7 @@ defmodule RustlerPrecompiled do
         arch = normalize_arch(target_system.arch)
 
         vendor =
-          with vendor when vendor in ~w(pc redhat suse alpine) <- target_system.vendor,
+          with vendor when vendor in ~w(pc redhat suse alpine conda) <- target_system.vendor,
                do: "unknown"
 
         %{target_system | arch: arch, vendor: vendor}
