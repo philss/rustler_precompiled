@@ -813,13 +813,13 @@ defmodule RustlerPrecompiledTest do
       checksum_sample: checksum_sample
     } do
       passby = Passby.open()
-      {:ok, agent} = Agent.start_link(fn -> 0 end)
+      {:ok, agent} = Agent.start_link(fn -> [] end)
 
       in_tmp(tmp_dir, fn ->
         File.write!("checksum-Elixir.RustlerPrecompilationExample.Native.exs", checksum_sample)
 
         Passby.expect(passby, fn conn ->
-          :ok = Agent.update(agent, &(&1 + 1))
+          :ok = Agent.update(agent, &[List.last(conn.path_info) | &1])
 
           Passby.resp(conn, 500, "Server is down")
         end)
@@ -832,7 +832,7 @@ defmodule RustlerPrecompiledTest do
               base_cache_dir: tmp_dir,
               base_url: "http://localhost:#{passby.port}/download",
               version: "0.2.0",
-              crate: "example",
+              crate: "ex_windows_api",
               max_retries: 0,
               targets: @available_targets,
               nif_versions: @default_nif_versions,
@@ -844,9 +844,8 @@ defmodule RustlerPrecompiledTest do
           assert {:error, error} = RustlerPrecompiled.download_or_reuse_nif_file(config, metadata)
 
           assert error =~ "Server is down"
+          assert Agent.get(agent, & &1) == [metadata.file_name]
         end)
-
-        assert Agent.get(agent, & &1) == 1
       end)
     end
 

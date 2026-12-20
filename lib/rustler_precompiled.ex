@@ -749,12 +749,12 @@ defmodule RustlerPrecompiled do
     native_dir = Application.app_dir(name, @native_dir)
 
     lib_name = Map.fetch!(metadata, :lib_name)
+    file_name = Map.fetch!(metadata, :file_name)
     cached_tar_gz = Map.fetch!(metadata, :cached_tar_gz)
     cache_dir = Path.dirname(cached_tar_gz)
 
     lib_file =
-      metadata
-      |> Map.fetch!(:file_name)
+      file_name
       |> String.replace_suffix(".tar.gz", "")
       |> then(&Path.join(native_dir, &1))
 
@@ -777,7 +777,7 @@ defmodule RustlerPrecompiled do
       end
     else
       dirname = Path.dirname(lib_file)
-      tar_gz_url = tar_gz_file_url(base_url, lib_name_with_ext(cached_tar_gz, lib_name))
+      tar_gz_url = tar_gz_file_url(base_url, file_name)
 
       with :ok <- File.mkdir_p(cache_dir),
            :ok <- File.mkdir_p(dirname),
