@@ -111,7 +111,7 @@ lto = true
 
 For more common configuration needed for other targets, see the [troubleshooting document](TROUBLESHOOTING.md).
 
-In addition to that, we also need a tool called [`cross`](https://github.com/rust-embedded/cross) that
+In addition to that, we also need a tool called [`cross`](https://github.com/cross-rs/cross) that
 makes the build easier for some targets (the ones using `use-cross: true` in our example).
 This tool will be installed automatically by the `rustler-precompiled-action`.
 
@@ -189,7 +189,7 @@ Another thing is that you want to make sure that the "target" directory is not r
 the Hex package. To ensure that, you can remove the directory before releasing: `rm -rf native/my_nif/target`.
 
 For an example, refer to the `mix.exs` file of the [rustler precompilation example](https://github.com/philss/rustler_precompilation_example/blob/main/mix.exs)
-or elixir-nx's [explorer](https://github.com/elixir-nx/explorer/blob/723eea63204e43bc9238d2488fd355f17a1e13f2/mix.exs#L65-L72) library.
+or elixir-nx's [explorer](https://github.com/elixir-explorer/explorer/blob/723eea63204e43bc9238d2488fd355f17a1e13f2/mix.exs#L65-L72) library.
 
 Tip: use the `mix hex.build --unpack` command to confirm which files are being included (and if the package looks good before publishing).
 
